@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aviation Safety Occurrence Report</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.6; max-width: 600px; margin: 20px auto; padding: 20px; background-color: #f4f4f9; }
+        form { background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        h2 { color: #2c3e50; text-align: center; }
+        label { display: block; margin-top: 15px; font-weight: bold; }
+        input, select, textarea { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { background: #3498db; color: white; padding: 12px; border: none; border-radius: 4px; cursor: pointer; width: 100%; margin-top: 20px; font-size: 16px; }
+        button:hover { background: #2980b9; }
+        .section-title { border-bottom: 2px solid #3498db; margin-top: 25px; padding-bottom: 5px; color: #3498db; }
+    </style>
+</head>
+<body>
+
+<form action="https://formspree.io/f/mqewlvvg" method="POST">
+    <h2>Aviation Safety Report</h2>
+
+    <div class="section-title">Occurrence Details</div>
+    
+    <label>Date of Occurrence:</label>
+    <input type="date" name="date" required>
+
+    <label>Time (UTC):</label>
+    <input type="time" name="time" required>
+
+    <label>Location:</label>
+    <input type="text" name="location" placeholder="e.g. EGLL" required>
+
+    <div class="section-title">Aircraft Information</div>
+
+    <label>Aircraft Registration:</label>
+    <input type="text" name="registration" placeholder="e.g. G-ABCD" required>
+
+    <label>Occurrence Type:</label>
+    <select name="type">
+        <option value="incident">Incident</option>
+        <option value="serious-incident">Serious Incident</option>
+        <option value="accident">Accident</option>
+        <option value="hazard">Hazard/Observation</option>
+    </select>
+
+    <div class="section-title">Description</div>
+
+    <label>Narrative of Event:</label>
+    <textarea name="description" rows="5" placeholder="Describe what happened..." required></textarea>
+
+    <!-- Optional: Add a 'Reply-To' field so you can email the person back -->
+    <label>Your Contact Email (Optional):</label>
+    <input type="email" name="_replyto">
+
+    <button type="submit">Submit Report</button>
+</form>
+
+</body>
+</html>
